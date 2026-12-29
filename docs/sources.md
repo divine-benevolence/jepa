@@ -31,13 +31,13 @@
 | V-JEPA 2.1 | [2603.14482](https://huggingface.co/papers/2603.14482) | Main sections |
 | LeWorldModel | [2603.19312](https://huggingface.co/papers/2603.19312) | Full text with appendix |
 | Representation Without Reward (audit) | [2605.15394](https://huggingface.co/papers/2605.15394) | Abstract |
-| When Does LeJEPA Learn a World Model? | [2605.26379](https://huggingface.co/papers/2605.26379) | Abstract and introduction |
+| When Does LeJEPA Learn a World Model? | [2605.26379](https://huggingface.co/papers/2605.26379) | Introduction and theorem statements |
 | The JEPA Paradox in Language | [2607.23531](https://huggingface.co/papers/2607.23531) | Abstract |
 | INTACT | [2607.26056](https://huggingface.co/papers/2607.26056) | Abstract and limitations |
 | No Gaussian Required | [2608.17542](https://huggingface.co/papers/2608.17542) | Abstract and introduction |
 | LeVJEPA | [2608.27395](https://huggingface.co/papers/2608.27395) | Abstract |
 | Anisotropic Representations Improve Planning | [2609.37441](https://huggingface.co/papers/2609.37441) | Abstract |
-| Training Dynamics of JEPAs (Drive vs. Decay) | [2610.02344](https://huggingface.co/papers/2610.02344) | Abstract and introduction |
+| Training Dynamics of JEPAs (Drive vs. Decay) | [2610.02344](https://huggingface.co/papers/2610.02344) | Main sections |
 | The Velocity Blind Spot | [2610.04585](https://huggingface.co/papers/2610.04585) | Abstract |
 | H-JEPA | [2610.06805](https://huggingface.co/papers/2610.06805) | Main sections and training appendix |
 | RoboJEPA | [2610.10515](https://huggingface.co/papers/2610.10515) | Abstract |
@@ -47,9 +47,20 @@
 | Platonic Reasoning | [2611.41696](https://huggingface.co/papers/2611.41696) | Introduction |
 | LeVJEPA scaling laws | [2612.06223](https://huggingface.co/papers/2612.06223) | Abstract and introduction |
 | Why JEPA and LeJEPA Can Fail | [2612.26987](https://arxiv.org/abs/2612.26987) | **Search summary only** |
+| Stuck in Place (stalling planners) | [2611.25415](https://huggingface.co/papers/2611.25415) | Abstract |
+| Counterfactual World Models | [2611.24778](https://huggingface.co/papers/2611.24778) | Abstract |
 | JEPA at two bits per weight | [2612.29741](https://huggingface.co/papers/2612.29741) | Abstract |
 
 No proofs were checked. Before you rely on a number for a decision, open the paper.
+
+## Pictures and footage
+
+| Used for | Source | Licence |
+|---|---|---|
+| Fox | "Red fox (Vulpes vulpes) looking for a mouse" by Lubo Ondrasko, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Red_fox_(Vulpes_vulpes)_looking_for_a_mouse.webm) | CC BY 3.0. Cropped, resized, and processed by V-JEPA 2 |
+| Horse | Eadweard Muybridge, *Animal Locomotion* (1887), plate 626, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muybridge_race_horse_animated.gif) | Public domain |
+| Cat | "Chelsea" by Stefan van der Walt, from scikit-image | CC0 |
+| Lettering | Libre Franklin | SIL Open Font License |
 
 ## Code and weights
 

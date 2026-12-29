@@ -1,5 +1,7 @@
 # 1. What JEPA is
 
+> **Level: Beginner** · about 6 min · You need: nothing
+
 **JEPA (Joint-Embedding Predictive Architecture) is a way of training neural networks. The network learns by predicting the *meaning* of a missing or future piece of the world, instead of predicting the raw data.**
 
 Yann LeCun proposed it in his June 2022 position paper, [*A Path Towards Autonomous Machine Intelligence*](https://openreview.net/forum?id=BZ5a1r-kVsf).
@@ -11,10 +13,7 @@ A ball rolls off a table. What happens next?
 - A **video generator** must paint every pixel of the next frame: the ball, the wood grain, the shadows, the camera noise. Most of that is unpredictable or irrelevant.
 - A **JEPA** only has to say "the ball will be lower and moving faster". It learns its own internal language for "ball", "lower" and "faster", and is scored in that language.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/figures/three-families-dark.svg">
-  <img alt="Three ways to learn without labels" src="../assets/figures/three-families-light.svg">
-</picture>
+![Three ways to learn without labels](../assets/plates/families.webp)
 
 ## Is it a model, or a technology?
 
@@ -34,7 +33,7 @@ It is an **architecture plus a training recipe**, on the same level as "autoregr
 | **Encoder** | Turns an image, clip or sensor reading into a latent (a list of numbers) | Token embedding plus most of the network |
 | **Predictor** | Takes a latent and a condition `z` and outputs the predicted latent of the target | The output head, except it outputs a state and not a word |
 | **Target encoder** | Produces the "right answer" latent. Often a slow copy of the encoder | The tokenizer: it defines what an answer looks like |
-| **Collapse guard** | Stops the network from cheating (see [chapter 4](04-training.md)) | Not needed: token targets are fixed |
+| **Collapse guard** | Stops the network from cheating (see [chapter 5](05-training.md)) | Not needed: token targets are fixed |
 
 The condition `z` is what makes it *predictive* and not just *similar*. In images `z` is a location ("what is in this block?"). In robots it is an action ("what if I push left?").
 
@@ -54,7 +53,19 @@ The 2022 paper describes a full agent with six modules: a configurator, percepti
 
 - **Not a chatbot.** Most JEPAs have no text input or output at all.
 - **Not a generator.** It cannot draw the future it imagines. Papers that show pictures trained a separate decoder afterwards, just for viewing.
-- **Not a new network type.** The layers are ordinary transformer layers ([chapter 3](03-architecture.md)).
-- **Not a finished technology.** See [chapter 8](08-state-and-labs.md) for what works today.
+- **Not a new network type.** The layers are ordinary transformer layers ([chapter 4](04-architecture.md)).
+- **Not a finished technology.** See [chapter 12](12-state-and-labs.md) for what works today.
 
-Next: [JEPA versus LLMs](02-jepa-vs-llm.md)
+## Check yourself
+
+<details><summary>1. In one sentence, what does a JEPA predict?</summary>
+
+The network's own description (latent) of something hidden or future, never the raw pixels or words.
+</details>
+
+<details><summary>2. Is JEPA a competitor to the transformer?</summary>
+
+No. A transformer is a type of network. JEPA is a way to train one. Most JEPAs *are* transformers.
+</details>
+
+Next: [What a real JEPA sees](02-what-a-jepa-sees.md)

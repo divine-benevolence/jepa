@@ -18,7 +18,7 @@ from svgkit import THEMES
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES, FIG = ROOT / "lab/results", ROOT / "assets/figures"
-plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 11.5, "svg.fonttype": "path",
+plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 12, "svg.fonttype": "path",
                      "axes.spines.top": False, "axes.spines.right": False, "svg.hashsalt": "jepa"})
 C = {}
 
@@ -33,7 +33,7 @@ def themed(fn):
                                  "text.color": c["ink"], "axes.labelcolor": c["sub"], "xtick.color": c["sub"],
                                  "ytick.color": c["sub"], "axes.edgecolor": c["line"], "grid.color": c["line"]})
             fig = fn()
-            fig.savefig(FIG / f"{fn.__name__}-{t}.svg", metadata={"Date": None})
+            fig.savefig(FIG / f"{fn.__name__}.svg", metadata={"Date": None})
             plt.close(fig)
         print(fn.__name__)
     go.name = fn.__name__
@@ -77,26 +77,6 @@ def collapse():
     axs[0].set_yscale("log")
     axs[2].set_ylim(-.05, 1.05)
     fig.legend(*axs[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.012, .86), ncol=4, frameon=False, columnspacing=1.6)
-    return fig
-
-
-@themed
-def collapse_clouds():
-    fig, axs = plt.subplots(1, 4, figsize=(10, 3.5))
-    fig.subplots_adjust(left=.02, right=.98, top=.72, bottom=.03, wspace=.06)
-    title(fig, "Same data, same network, four recipes: the latents after training",
-          "Each point is one image, drawn at the same scale. Colour is the dot's true left-to-right position.")
-    cm = LinearSegmentedColormap.from_list("b", [C["enc"], C["line"], C["pred"]])
-    for ax, m in zip(axs, NAMES):
-        r = json.loads((RES / f"collapse_{m}.json").read_text())[0]
-        xy, p = np.array(r["frames"][-1]["xy"]), np.array(r["pos"])
-        ax.scatter(xy[:, 0], xy[:, 1], c=p[:, 0], cmap=cm, s=15, lw=0)
-        ax.set(xlim=(-4.4, 4.4), ylim=(-4.4, 4.4), xticks=[], yticks=[], aspect="equal")
-        for s in ax.spines.values():
-            s.set_visible(True)
-        ax.set_title(NAMES[m], fontsize=12, color=C["ink"])
-    axs[0].annotate("all 300 images\nare in this speck", (0.05, .1), (0, 2.6), ha="center", fontsize=11, color=C["bad"],
-                    arrowprops=dict(arrowstyle="->", color=C["bad"], lw=1.4))
     return fig
 
 
@@ -153,43 +133,6 @@ def map_quality():
         ax.set_xticklabels(dims)
         ax.set_title(t, fontsize=11.5, loc="left", color=C["ink"])
         bare(ax, "y")
-    return fig
-
-
-@themed
-def energy():
-    d = json.loads((RES / "plan_open_3_0.json").read_text())
-    fig, axs = plt.subplots(1, 2, figsize=(10, 4.5), gridspec_kw=dict(width_ratios=[1.12, 1]))
-    fig.subplots_adjust(left=.07, right=.97, top=.77, bottom=.12, wspace=.18)
-    title(fig, "Planning is walking downhill on an energy landscape", "Real output of the trained mini model from lab/03_plan.py. Circles are starts, stars are goals.")
-    ax, e = axs[0], d["energy"]
-    cm = LinearSegmentedColormap.from_list("s", [C["enc_bg"], C["enc"]])
-    im = ax.contourf(e["ax"], e["ax"], np.array(e["e"]), 14, cmap=cm)
-    ax.scatter(*e["true"], marker="*", s=230, color=C["pred"], edgecolor=C["bg"], zorder=4)
-    ax.annotate("action that really\nreaches the goal", e["true"], (-.055, .035), color=C["ink"], fontsize=11, ha="center",
-                arrowprops=dict(arrowstyle="->", color=C["ink"], lw=1))
-    ax.set(xlabel="move left / right", ylabel="move up / down", aspect="equal", xticks=[-.1, 0, .1], yticks=[-.1, 0, .1])
-    ax.invert_yaxis()
-    ax.set_title("Energy of every possible single action", fontsize=12, loc="left", color=C["ink"])
-    cb = fig.colorbar(im, ax=ax, fraction=.045, pad=.03, ticks=[])
-    cb.set_label("low energy  →  high energy")
-    cb.outline.set_visible(False)
-    bare(ax)
-    ax = axs[1]
-    P = d["paths"]["open"]
-    for p, g in list(zip(P["paths"], P["goals"]))[:9]:
-        p = np.array(p)
-        hit = np.where(np.linalg.norm(p - g, axis=1) < .08)[0]
-        p = p[:hit[0] + 1] if len(hit) else p
-        ax.plot(p[:, 0], p[:, 1], color=C["enc"] if len(hit) else C["bad"], lw=1.6, alpha=.9)
-        ax.scatter(*p[0], s=26, color=C["bg"], edgecolor=C["enc"] if len(hit) else C["bad"], lw=1.5, zorder=3)
-        if not len(hit):
-            ax.plot([p[-1, 0], g[0]], [p[-1, 1], g[1]], color=C["bad"], lw=1, ls=(0, (3, 3)))
-        ax.scatter(*g, marker="*", s=110, color=C["pred"], zorder=3, lw=0)
-    ax.set(xlim=(0, 1), ylim=(1, 0), aspect="equal", xticks=[], yticks=[])
-    for s in ax.spines.values():
-        s.set_visible(True)
-    ax.set_title("Nine planned trips (red: missed its goal)", fontsize=12, loc="left", color=C["ink"])
     return fig
 
 
@@ -358,7 +301,7 @@ def ssv2():
 def bench():
     rows = json.loads((RES / "device_bench.json").read_text())
     fig, ax = plt.subplots(figsize=(9, 2.9))
-    fig.subplots_adjust(left=.36, right=.93, top=.74, bottom=.06)
+    fig.subplots_adjust(left=.41, right=.93, top=.74, bottom=.06)
     title(fig, "One forward pass on a small 4-core cloud CPU, 32-bit, plain PyTorch", "Measured by lab/04_device_bench.py. An optimised runtime or 8-bit weights would be faster.")
     top = max(r["ms"] for r in rows)
     for i, r in enumerate(rows):
@@ -402,7 +345,7 @@ def sigreg_idea():
     return fig
 
 
-ALL = [collapse, collapse_clouds, keeps, map_quality, energy, door, drift, growth, devices, latency, robot, ssv2, bench, sigreg_idea]
+ALL = [collapse, keeps, map_quality, door, drift, growth, devices, latency, robot, ssv2, bench, sigreg_idea]
 if __name__ == "__main__":
     import sys
     want = sys.argv[1:]

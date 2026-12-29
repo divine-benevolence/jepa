@@ -1,80 +1,101 @@
-# JEPA 101
+# JEPA 101: from zero to expert
 
-**JEPA (Joint-Embedding Predictive Architecture) trains a neural network to predict what something *means*, not what it looks like.** An LLM learns by guessing the next word. A JEPA learns by guessing the next *state of the world*, written in a private language of numbers that it invents while training.
+![A fox pounces. Left: the video. Middle: what V-JEPA 2 stores. Right: where a tiny detector reading the model sees a fox](assets/plates/pounce.gif)
 
-This repository takes someone who knows LLMs to a solid understanding of JEPA: how it works, what it is good for, where it fails, what it runs on, and what the "solved JEPA" news was about. It includes a small lab that trains real JEPAs on an ordinary CPU.
+*Real output. Left: the video. Middle: how Meta's V-JEPA 2 describes each part of it, shown as colours. Right: one linear layer reading that description. It studied only the standing fox, then followed the leap on its own.*
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/jepa-vs-llm-dark.svg">
-  <img alt="What an LLM predicts versus what a JEPA predicts" src="assets/figures/jepa-vs-llm-light.svg">
-</picture>
+**JEPA (Joint-Embedding Predictive Architecture) trains a neural network to predict what something *means*, not what it looks like.** An LLM learns by guessing the next word. A JEPA learns by guessing the next *state of the world*, in a private language of numbers that it invents while training.
 
-**See one run:** open [`explorer/index.html`](explorer/index.html) in a browser (download the file first, since GitHub shows only its source). It contains a small trained JEPA that plans live while you drag its goal around.
+This repository takes you from "what is that?" to the open research questions. It includes a lab where you train small JEPAs on an ordinary computer.
+
+![Three kinds of AI answer the same question](assets/plates/compare.webp)
+
+## Your route
+
+![Fourteen chapters in four levels](assets/plates/path.webp)
+
+| Level | Chapter | You will be able to |
+|---|---|---|
+| **Beginner** | [1. What JEPA is](docs/01-what-is-jepa.md) | Explain it to a colleague |
+| | [2. What a real JEPA sees](docs/02-what-a-jepa-sees.md) | Read a feature map without being fooled |
+| | [3. JEPA versus LLMs](docs/03-jepa-vs-llm.md) | Drop seven LLM habits that mislead you |
+| **Intermediate** | [4. Architecture](docs/04-architecture.md) | Follow a clip through the network, shape by shape |
+| | [5. Training](docs/05-training.md) | Recognise collapse and prevent it |
+| | [6. Every type of JEPA](docs/06-types-in-depth.md) | Tell eight types apart and choose one |
+| | [7. Evaluation](docs/07-evaluation.md) | Judge a published result |
+| **Advanced** | [8. Planning](docs/08-planning.md) | Turn a world model into decisions |
+| | [9. Theory](docs/09-theory.md) | Say why it works, and where it cannot |
+| | [10. Drawbacks](docs/10-drawbacks.md) | Name the limits before they surprise you |
+| **In practice** | [11. Devices](docs/11-devices.md) | Pick a model for your hardware |
+| | [12. Labs and state of the art](docs/12-state-and-labs.md) | Know who does what, and what LeCun argues |
+| | [13. The "solved JEPA" claim](docs/13-solved-jepa.md) | Separate the news from the noise |
+| | [14. The missing pieces](docs/14-missing-pieces.md) | Plan your first project |
+
+Each chapter states its level and ends with questions to check yourself. Stuck on a word? See the [glossary](docs/glossary.md). Doubt a claim? See the [sources](docs/sources.md).
 
 ## The short answers
 
-| Your question | Answer | More |
-|---|---|---|
-| **What is it?** | An architecture plus a training recipe, like "autoregressive LM". Not a single model | [1](docs/01-what-is-jepa.md) |
-| **What does it bring?** | It learns from unlabelled video, ignores unpredictable detail, stays small, and can *plan* by imagining outcomes | [1](docs/01-what-is-jepa.md), [3](docs/03-architecture.md) |
-| **How does it differ from an LLM?** | It predicts vectors and not tokens. It has no prompt and no text output, and its training can cheat by "collapsing" | [2](docs/02-jepa-vs-llm.md) |
-| **Which operators?** | Nearly the same as an LLM: attention, MLP, normalisation. No sampling loop and no growing cache in the encoder | [3](docs/03-architecture.md) |
-| **Inputs and outputs?** | In: images, video, sensors, actions. Out: latent vectors, read by a small head or a planner | [3](docs/03-architecture.md) |
-| **How is it trained?** | Hide or delay part of the data, predict its latent, and add a guard against collapse | [4](docs/04-training.md) |
-| **Which types exist?** | Masked perception, action-conditioned world models, hierarchical, cross-modal, LLM add-ons | [5](docs/05-family.md) |
-| **How is it evaluated?** | Probes on frozen features, prediction tests, and success at planning | [6](docs/06-evaluation.md) |
-| **What does it run on?** | 15 M-parameter models fit in 24 MB. The largest open encoder has 2 B parameters. Most run on a laptop | [7](docs/07-devices.md) |
-| **Who is working on it?** | AMI Labs, Meta FAIR, NYU, Brown, Mila, INRIA, Zhejiang, Tsinghua and others | [8](docs/08-state-and-labs.md) |
-| **Why does Yann LeCun back it?** | He argues that text is a thin slice of reality, and that generating every detail of the world is the wrong goal | [8](docs/08-state-and-labs.md) |
-| **What are the drawbacks?** | No language interface, short horizons, needs action data, one imagined future, fragile geometry | [9](docs/09-drawbacks.md) |
-| **Did someone solve it?** | A PhD student claimed so on 13 December 2026. No paper, code or weights had been found by 29 December | [10](docs/10-solved-jepa.md) |
-| **What am I missing?** | The planner matters as much as the model, and the choice of training pairs decides what is learned | [11](docs/11-missing-pieces.md) |
-
-## Three things to remember
-
-**1. The model grades its own exam.** It writes both the prediction and the right answer. So the easiest way to score perfectly is to learn nothing. Preventing this is the central technical problem of the field.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/collapse-dark.svg">
-  <img alt="The broken model has the best loss" src="assets/figures/collapse-light.svg">
-</picture>
-
-*From our own lab: the unguarded model ends with the lowest loss of the four, and with a latent nobody can use.*
-
-**2. It is usable for seeing, promising for robots, and unproven for language.**
-
-**3. It is a complement to LLMs today, not a replacement.** The strongest systems combine them.
-
-## Reading paths
-
-| You have | Read |
+| Question | Answer |
 |---|---|
-| **10 minutes** | This page and the [explorer](explorer/index.html) |
-| **1 hour** | Chapters [1](docs/01-what-is-jepa.md), [2](docs/02-jepa-vs-llm.md), [4](docs/04-training.md), [10](docs/10-solved-jepa.md) |
-| **A decision to make** | Chapters [7](docs/07-devices.md), [8](docs/08-state-and-labs.md), [9](docs/09-drawbacks.md), and the project questions in [11](docs/11-missing-pieces.md#questions-to-ask-about-your-own-project) |
-| **Four weeks** | The [study plan](docs/11-missing-pieces.md#a-four-week-path) |
+| **What is it?** | An architecture plus a training recipe, like "autoregressive language model". Not a single model |
+| **What does it bring?** | It learns from unlabelled video, ignores much unpredictable detail, stays small, and can plan by imagining outcomes |
+| **How is it different from an LLM?** | It predicts vectors, not tokens. No prompt, no text output, and its training can cheat |
+| **What does it run on?** | Useful models start at 24 MB. The largest open encoder has 2 billion parameters. Most run on a laptop |
+| **How far along is it?** | Usable for understanding video. Promising for robots. Unproven for language |
+| **Did someone solve it?** | A PhD student said so on 13 December 2026. No paper, code or weights had been found by 29 December |
 
-Stuck on a word? See the [glossary](docs/glossary.md). Want to check a claim? See [sources and disagreements](docs/sources.md).
+## Three ideas worth the visit
 
-## Run the lab
+### 1. The model grades its own exam
+
+It writes both the prediction and the right answer, so the easiest perfect score comes from learning nothing. Watch the red model shrink to a point while its loss beats all the others:
+
+![Four recipes during training](assets/plates/collapse.gif)
+
+### 2. It acts by imagining
+
+A trained mini JEPA looks, imagines many futures, takes one step towards the best, and looks again. It was never told what a goal is.
+
+![A mini JEPA planning a route](assets/plates/planning.gif)
+
+### 3. It can learn not to see
+
+Show a JEPA something that cannot be predicted, and it may erase it from its view of the world. That is its greatest strength and its greatest danger.
+
+![Two world models asked to imagine a coin flip](assets/plates/two-futures.webp)
+
+All three come from the [lab](lab) in this repository. You can rerun them.
+
+## Try it yourself
+
+**No installation:** download [`explorer/index.html`](explorer/index.html) and open it. A trained JEPA runs in your browser while you drag its goal around.
+
+**On your computer, no GPU needed:**
 
 ```bash
 pip install -r lab/requirements.txt
-python lab/01_collapse.py            # watch a JEPA cheat, then stop it
-python lab/02_what_it_keeps.py       # what does it choose to remember?
-python lab/03_plan.py open 3 0       # train a world model and plan with it
-python lab/04_device_bench.py        # will it run on this machine?
+python lab/01_collapse.py                 # watch a JEPA cheat, then stop it
+python lab/03_plan.py open 3 0            # train a world model and plan with it
+python lab/06_two_futures.py              # ask it to imagine a coin flip
+python lab/04_device_bench.py             # will it run on this machine?
 ```
 
-No GPU needed. Everything important is in the 200 lines of [`lab/tinyjepa.py`](lab/tinyjepa.py). Details are in [`lab/README.md`](lab/README.md).
+**On your own video, with the real V-JEPA 2:**
+
+```bash
+pip install transformers opencv-python-headless
+python lab/07_look_inside_vjepa2.py your_clip.mp4 --out look.npz
+```
+
+More experiments are in the [lab guide](lab/README.md).
 
 ## What is in here
 
 ```
-docs/       eleven chapters, glossary, sources
-lab/        small JEPAs you can train, with raw results
+docs/       fourteen chapters, glossary, sources
+lab/        small JEPAs you can train, a look inside a real one, raw results
 explorer/   interactive page with a live model
-assets/     figures and the scripts that draw them
+assets/     figures, animations, and the scripts that make them
 ```
 
-*Written on 29 December 2026. This field moves monthly, so chapters 8 and 10 will date first.*
+*Written in December 2026. This field moves monthly, so chapters 12 and 13 will date first. Fox footage: Lubo Ondrasko, CC BY 3.0. All credits are in [sources](docs/sources.md#pictures-and-footage).*
