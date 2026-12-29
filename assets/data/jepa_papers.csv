@@ -1,0 +1,177 @@
+arxiv_id,published,title
+2301.08243,2023-01-19,Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture
+2307.12698,2023-07-24,MC-JEPA: A Joint-Embedding Predictive Architecture for Self-Supervised Learning of Motion and Content Features
+2309.16014,2025-01-18,Graph-level Representation Learning with Joint-Embedding Predictive Architectures
+2311.15153,2023-11-26,Predicting Gradient is Better: Exploring Self-Supervised Learning for SAR ATR with a Joint-Embedding Predictive Architecture
+2311.15830,2023-11-27,A-JEPA: Joint-Embedding Predictive Architecture Can Listen
+2403.11772,2024-03-18,S-JEPA: towards seamless cross-dataset transfer through dynamic spatial attention
+2404.16432,2024-04-25,Point-JEPA: A Joint Embedding Predictive Architecture for Self-Supervised Learning on Point Cloud
+2405.17995,2024-05-28,DMT-JEPA: Discriminative Masked Targets for Joint-Embedding Predictive Architecture
+2406.04853,2024-06-07,Time-Series JEPA for Predictive Remote Control under Capacity-Limited Networks
+2407.03475,2024-07-03,How JEPA Avoids Noisy Features: The Implicit Bias of Deep Linear Self Distillation Networks
+2408.02514,2024-08-05,Stem-JEPA: A Joint-Embedding Predictive Architecture for Musical Stem Compatibility Estimation
+2408.07514,2024-08-14,CNN-JEPA: Self-Supervised Pretraining Convolutional Neural Networks Using Joint Embedding Predictive Architecture
+2409.04081,2024-09-06,UI-JEPA: Towards Active Perception of User Intent through Onscreen User Activity
+2409.15803,2024-09-24,3D-JEPA: A Joint Embedding Predictive Architecture for 3D Self-Supervised Representation Learning
+2409.19407,2024-09-28,Brain-JEPA: Brain Dynamics Foundation Model with Gradient Positioning and Spatiotemporal Masking
+2410.03755,2024-10-02,Denoising with a Joint-Embedding Predictive Architecture
+2410.05016,2024-10-07,T-JEPA: Augmentation-Free Self-Supervised Learning for Tabular Data
+2410.10773,2024-10-14,Enhancing JEPAs with Spatial Conditioning: Robust and Efficient Representation Learning
+2410.13867,2024-10-02,Self-Supervised Pre-Training with Joint-Embedding Predictive Architecture Boosts ECG Classification Performance
+2411.19806,2025-02-24,Zero-shot Musical Stem Retrieval with Joint-Embedding Predictive Architectures
+2412.05333,2024-12-05,Learning Symmetry-Independent Jet Representations via Jet-Based Joint Embedding Predictive Architecture
+2412.10925,2024-12-14,Video Representation Learning with Joint-Embedding Predictive Architectures
+2501.04969,2025-01-09,AD-L-JEPA: Self-Supervised Spatial World Models with Joint Embedding Predictive Architecture for Autonomous Driving with LiDAR Data
+2501.14622,2025-01-24,ACT-JEPA: Joint-Embedding Predictive Architecture Improves Policy Representation Learning
+2502.03933,2025-02-06,HEP-JEPA: A foundation model for collider physics using joint embedding predictive architecture
+2503.06380,2025-03-09,TI-JEPA: An Innovative Energy-based Joint Embedding Strategy for Text-Image Multimodal Systems
+2504.10512,2025-08-07,JEPA4Rec: Learning Effective Language Representations for Sequential Recommendation via Joint Embedding Predictive Architecture
+2504.16140,2025-04-22,SparseJEPA: Sparse Representation Learning of Joint Embedding Predictive Architectures
+2505.03176,2025-05-06,seq-JEPA: Autoregressive Predictive Learning of Invariant-Equivariant World Models
+2506.14373,2025-06-22,Discrete JEPA: Learning Discrete Token Representations without Reconstruction
+2507.02915,2025-06-25,Audio-JEPA: Joint-Embedding Predictive Architecture for Audio Representation Learning
+2507.03633,2025-07-04,From Video to EEG: Adapting Joint Embedding Predictive Architecture to Uncover Visual Concepts in Brain Signal Analysis
+2507.15216,2025-07-21,Improving Joint Embedding Predictive Architecture with Diffusion Noise
+2509.14252,2025-09-11,LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures
+2509.23238,2025-09-27,WavJEPA: Semantic learning unlocks robust audio foundation models for raw waveforms
+2509.24317,2025-09-29,Rethinking JEPA: Compute-Efficient Video SSL with Frozen Teachers
+2510.00739,2025-10-01,TD-JEPA: Latent-predictive Representations for Zero-Shot Reinforcement Learning
+2510.00974,2025-10-01,JEPA-T: Joint-Embedding Predictive Architecture with Text Fusion for Image Generation
+2510.05949,2025-10-07,Gaussian Embeddings: How JEPAs Secretly Learn Your Data Density
+2511.08544,2025-11-11,LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics
+2511.17354,2025-11-21,DSeq-JEPA: Discriminative Sequential Joint-Embedding Predictive Architecture
+2512.07168,2025-12-08,JEPA as a Neural Tokenizer: Learning Robust Speech Representations with Density Adaptive Attention
+2512.10942,2025-12-11,VL-JEPA: Joint Embedding Predictive Architecture for Vision-language
+2512.19171,2025-12-22,JEPA-Reasoner: Decoupling Latent Reasoning from Token Generation
+2512.24497,2025-12-30,What Drives Success in Physical Planning with Joint-Embedding Predictive World Models?
+2601.15891,2026-01-22,RadJEPA: Radiology Encoder for Chest X-Rays via Joint Embedding Predictive Architecture
+2601.22032,2026-01-29,Drive-JEPA: Video JEPA Meets Multimodal Trajectory Distillation for End-to-End Driving
+2602.01456,2026-02-01,Rectified LpJEPA: Joint-Embedding Predictive Architectures with Sparse and Maximum-Entropy Representations
+2602.02093,2026-02-02,Cell-JEPA: Latent Representation Learning for Single-Cell Transcriptomics
+2602.02603,2026-02-02,EchoJEPA: A Latent Predictive Foundation Model for Echocardiography
+2602.03604,2026-02-03,A Lightweight Library for Energy-Based Joint-Embedding Predictive Architectures
+2602.09040,2026-01-30,Soft Clustering Anchors for Self-Supervised Speech Representation Learning in Joint Embedding Prediction Architectures
+2602.10098,2026-02-10,VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model
+2602.11389,2026-02-11,Causal-JEPA: Learning World Models through Object-Level Latent Interventions
+2602.11832,2026-02-12,JEPA-VLA: Video Predictive Embedding is Needed for VLA Models
+2602.17162,2026-05-25,JEPA-DNA: Grounding Genomic Foundation Models through Joint-Embedding Predictive Architectures
+2602.19322,2026-02-22,US-JEPA: A Joint Embedding Predictive Architecture for Medical Ultrasound
+2602.22617,2026-02-26,Semantic Tube Prediction: Beating LLM Data Efficiency with JEPA
+2603.13943,2026-03-14,Sat-JEPA-Diff: Bridging Self-Supervised Learning and Generative Diffusion for Remote Sensing
+2603.14482,2026-03-15,V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning
+2603.16281,2026-05-07,Laya: A LeJEPA Approach to EEG via Latent Prediction over Reconstruction
+2603.19312,2026-03-13,LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels
+2603.22281,2026-03-23,ThinkJEPA: Empowering Latent World Models with Large Vision-Language Reasoning Model
+2604.21046,2026-08-26,JEPAMatch: Geometric Representation Shaping for Semi-Supervised Learning
+2605.00933,2026-05-01,CGM-JEPA: Learning Consistent Continuous Glucose Monitor Representations via Predictive Self-Supervised Pretraining
+2605.03245,2026-05-05,Text-Conditional JEPA for Learning Semantically Rich Visual Representations
+2605.07554,2026-05-08,ProteinJEPA: Latent prediction complements protein language models
+2605.09241,2026-05-10,Sub-JEPA: Subspace Gaussian Regularization for Stable End-to-End World Models
+2605.10840,2026-07-04,Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories
+2605.15394,2026-05-14,Representation Without Reward: A JEPA Audit for LLM Fine-Tuning
+2605.31580,2026-05-29,Giving Sensors a Voice: Multimodal JEPA for Semantic Time-Series Embeddings
+2606.00091,2026-05-24,DLLM-JEPA: Joint Embedding Predictive Architectures for Masked Diffusion Language Models
+2606.00662,2026-05-30,TAP-JEPA: Frozen Future-Latent Probing and Two-Stage Score Fusion for EPIC-KITCHENS-100 Action Anticipation
+2606.02572,2026-06-01,VISReg: Variance-Invariance-Sketching Regularization for JEPA training
+2606.09311,2026-06-08,FF-JEPA: Long-Horizon Planning in World Models with Latent Planners
+2606.12979,2026-06-11,EPM-JEPA: Operator-Side Experience Modulation in JEPA-Family World Models
+2606.14813,2026-06-12,JetParticle-JEPA: An Efficient Self-Supervised Representation Learning method for Jet Tagging in High-Energy Physics
+2606.16076,2026-06-15,Phys-JEPA: Physics-Informed Latent World Models for Multivariate Time-Series Forecasting
+2606.23256,2026-06-22,P-JEPA: Procedural Video Representation Learning via Joint Embedding Predictive Architecture
+2606.23444,2026-06-23,SkyJEPA: Learning Long-Horizon World Models for Zero-Shot Sim-to-Real Control of Quadrotors
+2606.25225,2026-06-23,MJEPA: A Simple and Scalable Joint-Embedding Predictive Architecture for Audio-Visual Learning
+2606.28446,2026-06-26,Domain-Informed Multi-View Self-Distillation for Astronomical Light-Curve Representation Learning with JEPA
+2606.29723,2026-06-29,ScaleAware-JEPA: Latent Representation for Discovery in Multiscale Physical Fields
+2606.31232,2026-06-30,Delta-JEPA: Learning Action-Sensitive World Models via Latent Difference Decoding
+2607.04044,2026-07-04,SiamJEPA: On the Role of Siamese Student Encoders in JEPA
+2607.04978,2026-10-10,Qantara: Bridge-Flow Training for Multi-Paradigm JEPA Inference
+2607.14537,2026-07-16,MIDI-RAE-JEPA: Hierarchical Representation Learning and Generation for Symbolic Music
+2607.16274,2026-10-02,The JEPA Predictor: A Transferable Operator for Occluded Feature Completion
+2607.22000,2026-07-24,Music-JEPA: Learning a World Model of Sound from Action
+2607.23531,2026-07-26,The JEPA Paradox in Language: The Geometry of Linguistic Alternatives
+2607.25337,2026-07-28,Temporal-Distance JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control
+2607.26196,2026-07-28,Rad-JEPA 3D: Radiology Joint-Embedding Predictive Model for 3D Computed Tomography
+2607.28443,2026-07-30,"One Future, Every Robot: Label-Efficient Collective-State Prediction with Decentralized JEPA"
+2607.29031,2026-07-31,Auto-JEPA: A Latent World Model of Continuous Intent for End-to-End Autonomous Driving
+2607.29393,2026-07-31,AquaJEPA: Action-Conditioned Multimodal Predictive Representations for Underwater Robot Dynamics
+2608.00114,2026-07-31,EEG-JEPA: Structured Latent Prediction for EEG Foundation Models
+2608.01049,2026-08-02,FactorJEPA: Factorizing Monolithic Futures into Layout-Agent-Interaction Channels for Crowded and Chaotic Global South Urban Worlds
+2608.05928,2026-08-06,BioM-JEPA: joint-embedding prediction of graph-connected gene blocks in single cells
+2608.06062,2026-08-06,Bar-JEPA: Extracting Values from Bar Chart with Joint-Embedding Predictive Architecture
+2608.06799,2026-08-07,Is Forward Prediction Enough? Physical State Grounding for JEPA World Models
+2608.09381,2026-08-10,JEPA-WAM: Learning Vision-Language-Action Policies with Joint-Embedding World Modeling
+2608.12939,2026-08-13,Diagnosing JEPA World Models with Action-Conditioned Predictive Consistency
+2608.12944,2026-08-13,CardioState-JEPA: Delay-Aware Cross-Modal Learning of a Shared Cardiac Representation
+2608.17542,2026-08-18,No Gaussian Required: Contrastive Inverse Dynamics for JEPA World Models
+2608.20065,2026-09-21,Orthogonal JEPA: Factorized Predictive States for Latent World Models
+2608.20974,2026-08-21,WA-JEPA: Rethinking the Video JEPA Paradigm for World-Action Modeling in Autonomous Driving
+2608.27395,2026-08-27,LeVJEPA: Efficient & Scalable Video Pretraining without the Heuristics
+2608.29434,2026-09-28,Does Latent Planning Survive Point Clouds? Action-Conditioned JEPA World Models for Geometric Observations and Goals
+2609.03565,2026-09-03,Toward Physically Grounded JEPA World Models for Goal-Conditioned Robotic Planning
+2609.09630,2026-09-09,JEPA Policy: Diffusion-Free Imitation Learning via Paired Action and Future Representation Prediction
+2609.10464,2026-09-09,Semigroup-JEPA: Latent Dynamics Consistency for Zero-Shot Physics Generalization
+2609.15770,2026-09-14,JEPLO: Joint-Embedding Predictive Learning for LiDAR-Based Legged Locomotion
+2609.16071,2026-09-13,Schema-Adaptive Action-Conditioned JEPA for Cross-Machine CNC Transfer under Partial Sensor Overlap
+2609.20800,2026-09-17,JEPA-Anything: Learning Predictive Models across Different Worlds
+2609.23881,2026-09-20,MotionJEPA: Preventing Temporal Feature Collapse by Capturing Visual Changes in Latent Space
+2609.24385,2026-09-21,Tactile-JEPA: Topology-Aware Self-Supervised Representation Learning for Distributed Tactile Sensors
+2609.24749,2026-09-21,D-JEPA: A Decision-Aligned Latent World Model
+2609.25541,2026-09-22,A JEPA Recipe for Tabular Foundation Models
+2609.34085,2026-09-28,AD-E2E-JEPA: A Joint-Embedding Predictive Architecture For End-to-End Autonomous Driving
+2609.34375,2026-09-28,LRC-JEPA: Disentangling Dynamics and Residual Context for Efficient World Models
+2609.34715,2026-09-28,PDE-JEPA: Predictive Representation Learning of Latent Dynamics Modeling for Parametric PDEs
+2609.35288,2026-09-29,λ-JEPA Spectral Anti-Collapse Regularization for Self-Supervised Learning
+2609.37250,2026-09-29,V-JEPA Policy: Building Effective World-Action Models on Predictive Visual Latents
+2609.37441,2026-09-29,Anisotropic Representations Improve Planning in JEPA World Models
+2610.00722,2026-09-30,JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts
+2610.02344,2026-10-01,Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures
+2610.03587,2026-10-02,AVL-JEPA: Preventing Causal Dynamics Information Collapse In Joint Embedding Predictive Architecture World Models
+2610.04585,2026-10-03,Frozen in a Frame: The Velocity Blind Spot in JEPA World Models
+2610.05731,2026-10-05,T-JEPA: A Temporal Joint-Embedding Predictive Architecture for Learning Better Remote Sensing Representations
+2610.06805,2026-10-05,H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning
+2610.07540,2026-10-06,Preserving Unstable Modes Through Inverse Dynamics in JEPA World Models
+2610.08400,2026-10-06,Atom-JEPA: Joint-Embedding Predictive Architecture for 3D Atomistic Systems
+2610.10515,2026-10-07,RoboJEPA: Scaling Robotic Latent World Models
+2610.12349,2026-10-08,SplitJEPA: Learning Invariant and Variant Latent Worlds without Reconstruction
+2610.12818,2026-10-08,LeWAM: End-to-End World and Action Modeling with JEPAs
+2610.13237,2026-10-09,The Predictability Bias of Joint-Embedding Predictive Learning in Medical Imaging
+2610.15556,2026-10-11,Vision-Predictor-Action: Towards Efficient Embodied AI via Neuro-Symbolic JEPA Predictors
+2610.19411,2026-10-14,W-JEPA: Wavelet Joint-Embedding Predictive Architecture for Wearable Activity Recognition
+2610.20904,2026-10-14,EgoJEPA: Beyond Retargeting for Dexterous Manipulation from Egocentric Videos
+2610.23127,2026-10-16,BeJEPA: A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL
+2610.26780,2026-10-19,"V-JEPA Hand: Simple, Accurate and Fast 3D Hand and Camera Trajectory Recovery from Egocentric Videos"
+2610.27364,2026-10-19,Predictive Closure: A Set-Level Characterization of JEPA's Feature Selection
+2610.28074,2026-10-20,Slot-JEPA: Object-Structured Prediction Interfaces for Latent World Models
+2610.28458,2026-10-20,LocaLeJEPA: Maximum Entropy Representations under Geometric Priors
+2610.28519,2026-10-20,Touch-JEPA: Tactile Representation Learning from Hand-Object Video with Limited Tactile Supervision
+2610.36877,2026-10-27,GUI-JEPA: Candidate-Conditioned JEPA Latents as a Fast Action Policy for Mobile GUI Agents
+2610.39302,2026-10-29,Proving and Improving the Platonic Representation Hypothesis with JEPAs
+2611.04392,2026-11-03,Aero-VPA: Few-Step Flow-Matching Control over Non-Reconstructive JEPA Latents for Agile Flight on Edge Hardware
+2611.08156,2026-11-05,La-JEPA: Compact Robot Policies with Latent World Modeling
+2611.13572,2026-11-10,Market-Conditioned JEPA: Learning from Unpredictable Market Shocks
+2611.14496,2026-11-10,RS-JEPA: Remote Sensing Joint-Embedding Predictive Architecture with Scan-Path Views for Cross-Sensor Image Retrieval
+2611.17831,2026-11-13,"V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations"
+2611.18668,2026-10-26,UMM-JEPA: Generative Pretraining via Masked Next-Scale Representation Prediction for Unified Multimodal Models
+2611.19771,2026-11-15,JEPA4R: Embodied JEPA World Models with 4D Point Planning
+2611.22077,2026-11-17,ReLAP: Latent Action Pretraining through Recurrent Video Prediction in JEPA Space
+2611.24778,2026-11-18,"Counterfactual World Models: JEPAs That Reason About ""What If"""
+2611.25415,2026-11-19,Stuck in Place: Stall Diagnosis and Remedies for JEPA Planners
+2611.25927,2026-11-19,Fast-JEPA: Advancing the Success-Latency Frontier for Latent World Models
+2611.27516,2026-11-20,PhiJEPA: Denoising Latent Predictions for Visual Representation Learning
+2611.31216,2026-11-23,"LeJEPA Features Are Not Isotropic, and Should Not Be"
+2611.31849,2026-11-24,JECT: Addressing the Context Shortcut in Joint-Embedding Predictive Learning for Chest CT
+2611.35007,2026-11-19,The Content-Geometry Tradeoff in World Models: When JEPA Learns Latent Maps
+2611.39434,2026-11-29,SE-JEPA: Self-Evolving Latent World Models
+2611.40377,2026-12-07,StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models
+2611.40543,2026-11-30,LiND-JEPA: Structured Linear-Nonlinear Dynamics for Latent World Models
+2611.41048,2026-11-30,U-JEPA: A Predictive Framework for Multimodal Alignment and Pretraining
+2611.41220,2026-11-30,EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation
+2612.06223,2026-12-03,Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning
+2612.18513,2026-12-11,Stroke-JEPA: Sketching the World One Stroke at a Time
+2612.21260,2026-12-14,Don't Shoot from One End: A Preplay Planner for Frozen JEPA World Models
+2612.22573,2026-12-14,360°-JEPA: Latent Prediction Is All You Need
+2612.28528,2026-12-17,"A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models"
+2612.29741,2026-12-17,A JEPA World Model at Two Bits per Weight: Leech Lattice Codes Compound Slower and Plan Better than Scalar GPTQ
+2612.37399,2026-12-21,PINT-JEPA: Spatiotemporal Physics-Informed Joint-Embedding Predictive Architectures for Scientific Forecasting
+2612.37438,2026-12-23,Roll-JEPA: Compressing the World Without Losing Control
+2612.38630,2026-12-23,ERP-JEPA: A Latent World Model for Planning in Enterprise Software

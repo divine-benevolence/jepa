@@ -1,0 +1,34 @@
+[
+ {
+  "model": "ViT-Ti/14 image",
+  "used_by": "LeWorldModel encoder",
+  "params_m": 5.5,
+  "tokens": 256,
+  "ms": 11.6,
+  "weights_mb": 22
+ },
+ {
+  "model": "ViT-S/16 image",
+  "used_by": "LeJEPA ViT-S/16",
+  "params_m": 21.6,
+  "tokens": 196,
+  "ms": 27.9,
+  "weights_mb": 86
+ },
+ {
+  "model": "ViT-B/16 image",
+  "used_by": "V-JEPA 2.1 ViT-B, one image",
+  "params_m": 85.6,
+  "tokens": 576,
+  "ms": 217.8,
+  "weights_mb": 343
+ },
+ {
+  "model": "ViT-L/16 16-frame clip",
+  "used_by": "V-JEPA 2 ViT-L",
+  "params_m": 303.9,
+  "tokens": 2048,
+  "ms": 4858.3,
+  "weights_mb": 1216
+ }
+]

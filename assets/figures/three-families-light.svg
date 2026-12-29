@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Three ways to learn without labels, and where each computes its loss"><title>Three ways to learn without labels, and where each computes its loss</title><defs><marker id="a-sub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d5d5d"/></marker><marker id="a-enc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="a-pred" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><marker id="a-tgt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00957a"/></marker><marker id="a-llm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a4ce2"/></marker><marker id="a-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d03334"/></marker><marker id="a-good" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008a17"/></marker><marker id="a-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#191919"/></marker><marker id="a-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a86f00"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="16" width="280" height="368" rx="10" fill="none" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="42" y="46" font-size="18" font-weight="700" text-anchor="start" fill="#191919"><tspan x="42" dy="0">1  Match two views</tspan></text>
+<text x="42" y="67" font-size="12.5" font-weight="400" text-anchor="start" fill="#5d5d5d"><tspan x="42" dy="0">Joint embedding: SimCLR, DINO, CLIP</tspan></text>
+<rect x="340" y="16" width="280" height="368" rx="10" fill="none" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="358" y="46" font-size="18" font-weight="700" text-anchor="start" fill="#191919"><tspan x="358" dy="0">2  Rebuild the data</tspan></text>
+<text x="358" y="67" font-size="12.5" font-weight="400" text-anchor="start" fill="#5d5d5d"><tspan x="358" dy="0">Generative: MAE, video diffusion, LLMs</tspan></text>
+<rect x="656" y="16" width="280" height="368" rx="10" fill="none" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="674" y="46" font-size="18" font-weight="700" text-anchor="start" fill="#191919"><tspan x="674" dy="0">3  Predict the state</tspan></text>
+<text x="674" y="67" font-size="12.5" font-weight="400" text-anchor="start" fill="#5d5d5d"><tspan x="674" dy="0">JEPA: I-JEPA, V-JEPA, LeWorldModel</tspan></text>
+<rect x="114" y="92" width="100" height="34" rx="8" fill="#e4effc" stroke="#257de0" stroke-width="1.5" opacity="1"/>
+<text x="164.0" y="113.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="164.0" dy="0">distance</tspan></text>
+<rect x="52" y="186" width="100" height="42" rx="8" fill="#e4effc" stroke="#257de0" stroke-width="1.5" opacity="1"/>
+<text x="102.0" y="211.6" font-size="14" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="102.0" dy="0">Encoder</tspan></text>
+<rect x="52" y="268" width="100" height="32" rx="8" fill="#f4f4f2" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="102.0" y="288.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="102.0" dy="0">view x</tspan></text>
+<path d="M102,266 L102,231" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M102,184 L142,130" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<rect x="176" y="186" width="100" height="42" rx="8" fill="#dcf5ef" stroke="#00957a" stroke-width="1.5" opacity="1"/>
+<text x="226.0" y="211.6" font-size="14" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="226.0" dy="0">Encoder</tspan></text>
+<rect x="176" y="268" width="100" height="32" rx="8" fill="#f4f4f2" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="226.0" y="288.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="226.0" dy="0">view y</tspan></text>
+<path d="M226,266 L226,231" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M226,184 L186,130" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<text x="42" y="330" font-size="13" font-weight="400" text-anchor="start" fill="#5d5d5d"><tspan x="42" dy="0">Learns what stays the same.</tspan><tspan x="42" dy="17.2">Needs hand-made augmentations,</tspan><tspan x="42" dy="17.2">and discards what they change.</tspan></text>
+<rect x="468" y="92" width="124" height="34" rx="8" fill="#ebe7fc" stroke="#6a4ce2" stroke-width="1.5" opacity="1"/>
+<text x="530.0" y="113.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="530.0" dy="0">pixel / token loss</tspan></text>
+<rect x="368" y="142" width="90" height="34" rx="8" fill="#ebe7fc" stroke="#6a4ce2" stroke-width="1.5" opacity="1"/>
+<text x="413.0" y="163.6" font-size="14" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="413.0" dy="0">Decoder</tspan></text>
+<rect x="368" y="200" width="90" height="34" rx="8" fill="#e4effc" stroke="#257de0" stroke-width="1.5" opacity="1"/>
+<text x="413.0" y="221.6" font-size="14" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="413.0" dy="0">Encoder</tspan></text>
+<rect x="368" y="268" width="90" height="32" rx="8" fill="#f4f4f2" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="413.0" y="288.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="413.0" dy="0">x (partial)</tspan></text>
+<rect x="492" y="268" width="90" height="32" rx="8" fill="#f4f4f2" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="537.0" y="288.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="537.0" dy="0">y (full)</tspan></text>
+<path d="M413,266 L413,237" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M413,198 L413,179" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M413,140 L413,109 L464,109" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M537,266 L537,130" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<text x="358" y="330" font-size="13" font-weight="400" text-anchor="start" fill="#5d5d5d"><tspan x="358" dy="0">Learns to reproduce everything,</tspan><tspan x="358" dy="17.2">including noise that nobody</tspan><tspan x="358" dy="17.2">could predict. Cannot collapse.</tspan></text>
+<rect x="784" y="92" width="124" height="34" rx="8" fill="#e4effc" stroke="#257de0" stroke-width="1.5" opacity="1"/>
+<text x="846.0" y="113.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="846.0" dy="0">distance</tspan></text>
+<rect x="684" y="142" width="90" height="34" rx="8" fill="#fdebe1" stroke="#f47230" stroke-width="1.5" opacity="1"/>
+<text x="729.0" y="163.6" font-size="14" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="729.0" dy="0">Predictor</tspan></text>
+<rect x="684" y="200" width="90" height="34" rx="8" fill="#e4effc" stroke="#257de0" stroke-width="1.5" opacity="1"/>
+<text x="729.0" y="221.6" font-size="14" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="729.0" dy="0">Encoder</tspan></text>
+<rect x="808" y="200" width="90" height="34" rx="8" fill="#dcf5ef" stroke="#00957a" stroke-width="1.5" opacity="1"/>
+<text x="853.0" y="221.6" font-size="14" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="853.0" dy="0">Encoder</tspan></text>
+<rect x="684" y="268" width="90" height="32" rx="8" fill="#f4f4f2" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="729.0" y="288.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="729.0" dy="0">x (partial)</tspan></text>
+<rect x="808" y="268" width="90" height="32" rx="8" fill="#f4f4f2" stroke="#c9c9c9" stroke-width="1.2" opacity="1"/>
+<text x="853.0" y="288.2" font-size="13" font-weight="600" text-anchor="middle" fill="#191919"><tspan x="853.0" dy="0">y (full)</tspan></text>
+<text x="662" y="164" font-size="15" font-weight="700" text-anchor="start" fill="#f47230"><tspan x="662" dy="0">z</tspan></text>
+<path d="M671,159 L682,159" fill="none" stroke="#f47230" stroke-width="1.4" marker-end="url(#a-pred)" stroke-linejoin="round"/>
+<path d="M729,266 L729,237" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M853,266 L853,237" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M729,198 L729,179" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M729,140 L729,109 L780,109" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M853,198 L853,130" fill="none" stroke="#5d5d5d" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<text x="674" y="330" font-size="13" font-weight="400" text-anchor="start" fill="#5d5d5d"><tspan x="674" dy="0">Learns what is predictable, given z</tspan><tspan x="674" dy="17.2">(an action or a location). Can cheat</tspan><tspan x="674" dy="17.2">by collapsing, so it needs a guard.</tspan></text>
+</svg>

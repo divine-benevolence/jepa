@@ -1,0 +1,4 @@
+{
+ "flicker": "Both JEPAs keep the agent perfectly and drop the noise. So does the pixel predictor: the filtering comes from predicting the future, not from latents as such. Mean of 3 runs, 1 is perfect recovery.",
+ "frozen": "A dot that never moves is trivially predictable, so it wins the space. The SIGReg model forgets the agent entirely, and its loss gives no warning. Mean of 3 runs, 1 is perfect recovery."
+}

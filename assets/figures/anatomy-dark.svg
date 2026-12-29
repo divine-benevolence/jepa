@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="V-JEPA 2 ViT-g with tensor shapes at every step"><title>V-JEPA 2 ViT-g with tensor shapes at every step</title><defs><marker id="a-sub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a9afb7"/></marker><marker id="a-enc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker><marker id="a-pred" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker><marker id="a-tgt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00a888"/></marker><marker id="a-llm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9887ef"/></marker><marker id="a-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eb6263"/></marker><marker id="a-good" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3cc152"/></marker><marker id="a-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#efefef"/></marker><marker id="a-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e2a52b"/></marker></defs><rect width="100%" height="100%" fill="#0d1117"/>
+<text x="24" y="36" font-size="19" font-weight="700" text-anchor="start" fill="#efefef"><tspan x="24" dy="0">Follow one 16-frame clip through V-JEPA 2 (ViT-g, 256 px)</tspan></text>
+<rect x="24" y="74" width="128" height="74" rx="8" fill="#161b22" stroke="#3d444d" stroke-width="1.2" opacity="1"/>
+<text x="88.0" y="98.5" font-size="14" font-weight="600" text-anchor="middle" fill="#efefef"><tspan x="88.0" dy="0">Video clip</tspan></text>
+<text x="88.0" y="117.0" font-size="12" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="88.0" dy="0">16 × 256 × 256 × 3</tspan><tspan x="88.0" dy="15.6">3.1 M numbers</tspan></text>
+<path d="M154,111 L180,111" fill="none" stroke="#a9afb7" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<rect x="184" y="74" width="150" height="74" rx="8" fill="#12283f" stroke="#338ced" stroke-width="1.5" opacity="1"/>
+<text x="259.0" y="99.4" font-size="15" font-weight="600" text-anchor="middle" fill="#efefef"><tspan x="259.0" dy="0">Patchify</tspan></text>
+<text x="259.0" y="119.2" font-size="11.5" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="259.0" dy="0">3-D conv, 2×16×16</tspan><tspan x="259.0" dy="15.0">→ 8×16×16 = 2,048 tokens</tspan></text>
+<path d="M259,150 L259,206" fill="none" stroke="#a9afb7" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<text x="248" y="178" font-size="12.5" font-weight="400" text-anchor="end" fill="#a9afb7"><tspan x="248" dy="0">drop the tokens</tspan><tspan x="248" dy="16.5">to be guessed</tspan></text>
+<rect x="184" y="210" width="150" height="92" rx="8" fill="#12283f" stroke="#338ced" stroke-width="1.5" opacity="1"/>
+<text x="259.0" y="236.0" font-size="15" font-weight="600" text-anchor="middle" fill="#efefef"><tspan x="259.0" dy="0">Context encoder</tspan></text>
+<text x="259.0" y="255.7" font-size="12" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="259.0" dy="0">40 transformer blocks</tspan><tspan x="259.0" dy="15.6">width 1408, 22 heads</tspan><tspan x="259.0" dy="15.6">1.0 B parameters</tspan></text>
+<path d="M336,256 L384,256" fill="none" stroke="#a9afb7" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<text x="360" y="246" font-size="11.5" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="360" dy="0">visible</tspan></text>
+<rect x="388" y="210" width="164" height="92" rx="8" fill="#3a2113" stroke="#e76624" stroke-width="1.5" opacity="1"/>
+<text x="470.0" y="243.8" font-size="15" font-weight="600" text-anchor="middle" fill="#efefef"><tspan x="470.0" dy="0">Predictor</tspan></text>
+<text x="470.0" y="263.5" font-size="12" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="470.0" dy="0">12 blocks, width 384</tspan><tspan x="470.0" dy="15.6">22 M parameters</tspan></text>
+<rect x="388" y="336" width="164" height="52" rx="8" fill="#161b22" stroke="#3d444d" stroke-width="1.2" opacity="1"/>
+<text x="470.0" y="357.2" font-size="13" font-weight="600" text-anchor="middle" fill="#efefef"><tspan x="470.0" dy="0">Mask tokens</tspan></text>
+<text x="470.0" y="374.5" font-size="11.5" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="470.0" dy="0">“what is at position (t,h,w)?”</tspan></text>
+<path d="M470,334 L470,306" fill="none" stroke="#e76624" stroke-width="1.8" marker-end="url(#a-pred)" stroke-linejoin="round"/>
+<path d="M554,256 L612,256" fill="none" stroke="#a9afb7" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<rect x="616" y="224" width="150" height="64" rx="8" fill="#161b22" stroke="#3d444d" stroke-width="1.2" opacity="1"/>
+<text x="691.0" y="250.9" font-size="13" font-weight="600" text-anchor="middle" fill="#efefef"><tspan x="691.0" dy="0">Predicted latents</tspan></text>
+<text x="691.0" y="268.2" font-size="12" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="691.0" dy="0">hidden tokens × 1408</tspan></text>
+<path d="M336,111 L610,111" fill="none" stroke="#a9afb7" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<text x="474" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="474" dy="0">all 2,048 tokens</tspan></text>
+<rect x="614" y="66" width="154" height="90" rx="8" fill="#0c2f29" stroke="#00a888" stroke-width="1.5" opacity="1"/>
+<text x="691.0" y="91.0" font-size="15" font-weight="600" text-anchor="middle" fill="#efefef"><tspan x="691.0" dy="0">Target encoder</tspan></text>
+<text x="691.0" y="110.7" font-size="12" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="691.0" dy="0">same shape, no gradient</tspan><tspan x="691.0" dy="15.6">weights = slow average</tspan><tspan x="691.0" dy="15.6">(EMA 0.99925)</tspan></text>
+<path d="M770,111 L852,111 L852,214" fill="none" stroke="#a9afb7" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<path d="M768,256 L792,256" fill="none" stroke="#a9afb7" stroke-width="1.8" marker-end="url(#a-sub)" stroke-linejoin="round"/>
+<rect x="796" y="218" width="140" height="76" rx="8" fill="#12283f" stroke="#338ced" stroke-width="1.5" opacity="1"/>
+<text x="866.0" y="251.6" font-size="15" font-weight="600" text-anchor="middle" fill="#efefef"><tspan x="866.0" dy="0">L1 distance</tspan></text>
+<text x="866.0" y="271.3" font-size="12" font-weight="400" text-anchor="middle" fill="#a9afb7"><tspan x="866.0" dy="0">on hidden tokens only</tspan></text>
+<path d="M300,208 L300,182 L690,182 L690,160" fill="none" stroke="#00a888" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a-tgt)" stroke-linejoin="round"/>
+<text x="495" y="174" font-size="12.5" font-weight="400" text-anchor="middle" fill="#00a888"><tspan x="495" dy="0">weights copied slowly (EMA)</tspan></text>
+<path d="M866,296 L866,424 L470,424 L470,392" fill="none" stroke="#eb6263" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M470,424 L240,424 L240,306" fill="none" stroke="#eb6263" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-bad)" stroke-linejoin="round"/>
+<text x="620" y="442" font-size="12.5" font-weight="400" text-anchor="middle" fill="#eb6263"><tspan x="620" dy="0">gradients reach the predictor and the context encoder, never the target</tspan></text>
+<rect x="24" y="462" width="912" height="42" rx="8" fill="#161b22" opacity="1"/>
+<text x="40" y="488" font-size="13.5" font-weight="400" text-anchor="start" fill="#efefef"><tspan x="40" dy="0">After training you keep one encoder. For planning you also keep an action-conditioned predictor. The target branch is discarded.</tspan></text>
+</svg>

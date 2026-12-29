@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>JEPA running live</title>
+<meta name="claude:search" content="Interactive explainer of JEPA, the joint-embedding predictive architecture. A small trained world model runs in the page: drag a dot and a goal and watch it plan by imagining. Also a training scrubber that shows representation collapse, and a comparison with LLMs. Pink newspaper-graphics look with teal and claret.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#2a201c);--ink:light-dark(#1a1817,#f6ebe6);--sub:light-dark(#5f524d,#bfaea6);--line:light-dark(#dcb9ae,#54423a);--teal:light-dark(#0d7680,#45b3bd);--claret:light-dark(#990f3d,#f0759a);--mute:light-dark(#b9a49c,#6d5a51)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Libre Franklin',Helvetica,Arial,sans-serif;overflow-x:clip}
+section,header{max-width:1180px;margin:auto;padding:clamp(24px,4vw,52px) max(16px,3vw)}
+section{border-top:2px solid var(--ink)}
+h1,h2{font-weight:800;line-height:1.06;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(33px,5.4vw,52px)}h2{font-size:clamp(25px,3.4vw,35px)}
+p{max-width:66ch;margin:0 0 1em}
+h3{font-size:17px;margin:0 0 6px}
+canvas{width:100%;display:block;background:var(--card);border:1px solid var(--line);touch-action:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+small,.note{font-size:14px;color:var(--sub);line-height:1.45}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:18px 0 6px}
+button,select{font:600 16px 'Libre Franklin',Helvetica,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{padding:0 10px}option{color:#111;background:#fff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--claret)}
+label{font-size:15px;color:var(--sub)}label select{margin-left:6px}
+dl{display:flex;flex-wrap:wrap;gap:10px 34px;margin:14px 0 0}dt{font-size:14px;color:var(--sub)}dd{margin:0;font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
+#lat{white-space:pre}.four dl{display:block}.four dd{font-size:19px;margin-bottom:4px}
+.four .bad dd{color:var(--claret)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--sub);font-weight:600}td:first-child{font-weight:600}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--sub);font-weight:400}}
+.rows{display:grid;gap:12px;margin-top:16px}.row b{display:block;font-size:15px;margin-bottom:4px}
+.m{display:grid;grid-template-columns:104px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.m i{height:16px;background:var(--teal);display:block;min-width:2px}.m.d i{background:var(--claret)}
+.st{display:grid;grid-template-columns:minmax(0,1.1fr) 128px minmax(0,2fr);gap:4px 20px;padding:11px 0;border-bottom:1px solid var(--line)}.st b:nth-child(2){color:var(--claret)}.st.ok b:nth-child(2){color:var(--teal)}
+@media(max-width:640px){.st{grid-template-columns:minmax(0,1fr) auto}.st span{grid-column:1/-1;font-size:15px}}
+a{color:var(--teal);font-weight:600}
+</style></head><body>
+<header>
+<h1>This is a real JEPA, and it is planning in your browser</h1>
+<p>It learned from 32 × 32 pixel pictures of a dot that wandered at random. Nobody told it what a goal is. Now it looks at two pictures, imagines many possible futures <em>as three numbers each</em>, and moves toward the best one.</p>
+<div class="bar"><button class="main" id="go">Pause</button><button id="new">New trip</button><label>Looks ahead<select id="hor"><option value="1">1 step</option><option value="3">3 steps</option><option value="5" selected>5 steps</option></select></label><label>Plans imagined<select id="sam"><option>24</option><option selected>96</option><option>200</option></select></label></div>
+<div class="two">
+<div><h3>The world, with the futures it imagines</h3><canvas id="world" role="img" aria-label="Square world with a dot, a goal star and imagined paths"></canvas><small>Drag the dot or the star. Thin lines are rejected plans. The thick line is the plan it chose.</small></div>
+<div><h3>The same world as the model feels it</h3><canvas id="field" role="img" aria-label="Energy map: strong colour means close to the goal in latent space"></canvas><small>Energy: how far each place is from the goal <em>inside the latent</em>. Stronger colour is closer. Planning means walking into the colour.</small></div>
+</div>
+<dl><div><dt>Energy now</dt><dd id="en">–</dd></div><div><dt>Futures imagined so far</dt><dd id="cnt">0</dd></div><div><dt>State now, as the model stores it</dt><dd id="lat">–</dd></div><div><dt>Result</dt><dd id="res">–</dd></div></dl>
+<p class="note" style="margin-top:14px">Sometimes it stalls or curves. That is not a page bug: the map in its head is slightly bent, a weakness that published JEPA planners share.</p>
+</header>
+
+<section>
+<h2>Without a guard, the best score goes to the model that learned nothing</h2>
+<p>A JEPA writes both the prediction and the answer. The easy cheat is to give every picture the same answer. Drag through training and watch the unguarded model shrink to a speck while its loss beats everyone else's.</p>
+<label for="tr">Training step <b id="trv">0</b></label><input type="range" id="tr" min="0" max="10" value="10">
+<div class="four" id="clouds"></div>
+<p class="note" style="margin-top:14px">Every point is one of 200 test pictures, all four panels at the same scale. Teal to claret is the dot's true left-to-right position. “Readable” is how well position can be recovered once a little noise is added (1 is perfect).</p>
+</section>
+
+<section>
+<h2>It keeps what it can predict, not what you care about</h2>
+<p>Now each picture has two dots: the agent, and a large distractor. Which one survives in a four-number latent depends on how the distractor behaves.</p>
+<div class="bar"><button id="k0" aria-pressed="true">Distractor jumps at random</button><button id="k1" aria-pressed="false">Distractor never moves</button></div>
+<div class="two" id="keep"></div>
+<p class="note" id="kn" style="margin-top:16px"></p>
+</section>
+
+<section>
+<h2>Next to an LLM</h2>
+<table class="stack"><thead><tr><th></th><th>LLM</th><th>JEPA</th></tr></thead><tbody id="cmp"></tbody></table>
+</section>
+
+<section>
+<h2>So is JEPA “solved”?</h2>
+<p>On 13 December 2026 a PhD student posted “I've completely solved JEPA”. As of 29 December, no paper, code or weights behind that claim had been found. The word hides seven separate problems:</p>
+<div id="solved"></div>
+<p style="margin-top:22px"><a href="https://github.com/divine-benevolence/jepa">Read the full guide, sources and code on GitHub</a></p>
+</section>
+<script>
+{
+const D=/*DATA*/null,$=i=>document.getElementById(i),css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+/* ---------- the model: 13 tensors for the encoder and predictor ---------- */
+const un=t=>{const s=atob(t.b64),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new Float32Array(b.buffer)};
+const E=D.model.enc.map(un),P=D.model.pred.map(un),S=32,MAX=.12;
+function conv(x,ci,n,w,b,co){const m=n/2,o=new Float32Array(co*m*m);
+ for(let c=0;c<co;c++)for(let i=0;i<m;i++)for(let j=0;j<m;j++){let s=b[c];
+  for(let d=0;d<ci;d++)for(let k=0;k<4;k++){const y=2*i+k-1;if(y<0||y>=n)continue;for(let l=0;l<4;l++){const z=2*j+l-1;if(z<0||z>=n)continue;s+=w[((c*ci+d)*4+k)*4+l]*x[(d*n+y)*n+z]}}
+  o[(c*m+i)*m+j]=s>0?s:0}return o}
+function lin(x,w,b){const no=b.length,ni=x.length,o=new Float32Array(no);for(let i=0;i<no;i++){let s=b[i];const r=i*ni;for(let j=0;j<ni;j++)s+=w[r+j]*x[j];o[i]=s}return o}
+const erf=x=>{const a=Math.abs(x),t=1/(1+.3275911*a),y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-(a*a));return x<0?-y:y};
+function normGelu(x,w,b){const n=x.length;let m=0,v=0;for(const a of x)m+=a;m/=n;for(const a of x)v+=(a-m)*(a-m);const s=1/Math.sqrt(v/n+1e-5);for(let i=0;i<n;i++){const y=(x[i]-m)*s*w[i]+b[i];x[i]=y*.5*(1+erf(y*Math.SQRT1_2))}return x}
+function draw(p){const o=new Float32Array(S*S);for(let i=0;i<S;i++)for(let j=0;j<S;j++){const x=(j+.5)/S-p[0],y=(i+.5)/S-p[1];o[i*S+j]=Math.exp(-(x*x+y*y)/(2*.055*.055))}return o}
+function encode(p){let x=conv(draw(p),1,32,E[0],E[1],16);x=conv(x,16,16,E[2],E[3],32);x=conv(x,32,8,E[4],E[5],32);x=lin(x,E[6],E[7]).map(v=>v>0?v:0);return lin(x,E[8],E[9])}
+function predict(z,a){let x=Float32Array.of(z[0],z[1],z[2],a[0]/MAX,a[1]/MAX);x=normGelu(lin(x,P[0],P[1]),P[2],P[3]);x=normGelu(lin(x,P[4],P[5]),P[6],P[7]);x=lin(x,P[8],P[9]);return Float32Array.of(z[0]+x[0],z[1]+x[1],z[2]+x[2])}
+const d2=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=(a[i]-b[i])*(a[i]-b[i]);return s};
+{let e=0;D.model.ref.pos.forEach((p,i)=>{const z=encode(p),n=predict(D.model.ref.z[i],D.model.ref.act[i]);z.forEach((v,k)=>e=Math.max(e,Math.abs(v-D.model.ref.z[i][k])));n.forEach((v,k)=>e=Math.max(e,Math.abs(v-D.model.ref.next[i][k])))});window.portError=e}
+/* ---------- a grid of known places, used only to DRAW latents as positions ---------- */
+const G=24,grid=[];for(let i=0;i<G;i++)for(let j=0;j<G;j++){const p=[.05+.9*j/(G-1),.05+.9*i/(G-1)];grid.push({p,z:encode(p)})}
+const place=z=>{let b=1e9,q;for(const g of grid){const d=d2(g.z,z);if(d<b){b=d;q=g.p}}return q};
+let pos=[.16,.8],goal=[.82,.2],trail=[],fan=[],run=!matchMedia('(prefers-reduced-motion:reduce)').matches,steps=0,count=0,timer,zg=encode(goal);
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()),clip=v=>Math.max(-MAX,Math.min(MAX,v));
+function plan(){const H=+$('hor').value,N=+$('sam').value,z0=encode(pos),K=Math.max(4,N/10|0);let mu=Array.from({length:H},()=>[0,0]),sd=mu.map(()=>[MAX,MAX]),all;
+ for(let it=0;it<4;it++){all=[];for(let n=0;n<N;n++){let z=z0,c=0,d=0;const a=mu.map((m,h)=>[clip(m[0]+sd[h][0]*gauss()),clip(m[1]+sd[h][1]*gauss())]),zs=[];for(const u of a){z=predict(z,u);zs.push(z);d=d2(z,zg);c+=.1*d}all.push({a,zs,c:c+d})}
+  count+=N;all.sort((x,y)=>x.c-y.c);const el=all.slice(0,K);mu=mu.map((_,h)=>[0,1].map(k=>el.reduce((s,e)=>s+e.a[h][k],0)/K));sd=mu.map((m,h)=>[0,1].map(k=>Math.sqrt(el.reduce((s,e)=>s+(e.a[h][k]-m[k])**2,0)/K)+.001));if(!it)fan=all.filter((_,i)=>i%Math.ceil(N/14)==0).map(e=>e.zs.map(place))}
+ let z=z0;const best=mu.map(u=>place(z=predict(z,u)));fan.best=best;return mu[0]}
+const dist=()=>Math.hypot(pos[0]-goal[0],pos[1]-goal[1]);
+function step(){if(dist()<.06||steps>=30)return false;const a=plan();trail.push(pos);pos=pos.map((v,i)=>Math.max(.05,Math.min(.95,v+a[i])));steps++;return true}
+function fit(c){const w=c.clientWidth,r=devicePixelRatio||1;if(!w)return[c.getContext('2d'),0];c.style.height=w+'px';if(c.width!=(w*r|0)){c.width=w*r|0;c.height=w*r|0}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,w);return[x,w]}
+const path=(x,w,p)=>{x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0]*w,q[1]*w));x.stroke()};
+function star(x,w,p,c){x.fillStyle=c;x.beginPath();for(let i=0;i<10;i++){const r=i%2?6:14,t=-Math.PI/2+i*Math.PI/5;x.lineTo(p[0]*w+r*Math.cos(t),p[1]*w+r*Math.sin(t))}x.fill()}
+function paint(){const teal=css('teal'),cl=css('claret'),mu=css('mute'),ink=css('ink');let[x,w]=fit($('world'));if(!w)return;
+ x.lineWidth=1;x.strokeStyle=mu;fan.forEach(f=>path(x,w,[trail.at(-1)||pos,...f]));
+ x.strokeStyle=teal;x.lineWidth=2;x.setLineDash([2,5]);path(x,w,[...trail,pos]);x.setLineDash([]);
+ if(fan.best){x.lineWidth=4;path(x,w,[trail.at(-1)||pos,...fan.best])}
+ star(x,w,goal,cl);x.fillStyle=ink;x.beginPath();x.arc(pos[0]*w,pos[1]*w,Math.max(9,w*.03),0,7);x.fill();
+ [x,w]=fit($('field'));const ds=grid.map(g=>Math.sqrt(d2(g.z,zg))),mx=Math.max(...ds),c=w/G;x.fillStyle=teal;ds.forEach((d,i)=>{x.globalAlpha=Math.max(0,1-d/mx)**1.6;const X=Math.round((i%G)*c),Y=Math.round((i/G|0)*c);x.fillRect(X,Y,Math.round((i%G+1)*c)-X,Math.round(((i/G|0)+1)*c)-Y)});x.globalAlpha=1;
+ x.strokeStyle=ink;x.lineWidth=2;path(x,w,[...trail,pos]);star(x,w,goal,cl);x.fillStyle=ink;x.beginPath();x.arc(pos[0]*w,pos[1]*w,7,0,7);x.fill();
+ const z=encode(pos);$('en').textContent=d2(z,zg).toFixed(2);$('cnt').textContent=count.toLocaleString('en');$('lat').textContent=[...z].map(v=>v.toFixed(1).replace('-','−')).join('  ');
+ $('res').textContent=dist()<.06?`arrived in ${steps}`:steps>=30?'gave up at 30':`step ${steps}`}
+function tick(){clearTimeout(timer);if(run&&step()){paint();timer=setTimeout(tick,330)}else{paint();if(run&&(dist()<.06||steps>=30))timer=setTimeout(()=>{fresh();tick()},2600)}}
+function reset(){steps=0;trail=[];fan=[];zg=encode(goal)}
+function fresh(){const r=()=>.1+.8*Math.random();do{pos=[r(),r()];goal=[r(),r()]}while(dist()<.45);reset()}
+$('go').onclick=()=>{run=!run;$('go').textContent=run?'Pause':'Play';tick()};$('new').onclick=()=>{fresh();run=true;$('go').textContent='Pause';tick()};
+$('hor').onchange=$('sam').onchange=()=>{reset();tick()};
+let grab=null;const at=e=>{const r=$('world').getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(v=>Math.max(.06,Math.min(.94,v)))};
+$('world').onpointerdown=e=>{const p=at(e),n=q=>Math.hypot(q[0]-p[0],q[1]-p[1]);grab=n(goal)<n(pos)?'g':'p';$('world').setPointerCapture(e.pointerId);clearTimeout(timer);$('world').onpointermove(e)};
+$('world').onpointermove=e=>{if(!grab)return;if(grab=='g')goal=at(e);else pos=at(e);reset();paint()};
+$('world').onpointerup=$('world').onpointercancel=()=>{if(grab){grab=null;run=true;$('go').textContent='Pause';tick()}};
+$('go').textContent=run?'Pause':'Play';
+/* ---------- collapse scrubber ---------- */
+const names={none:'No guard',ema:'Slow teacher (EMA)',vicreg:'VICReg',sigreg:'SIGReg'};
+$('clouds').innerHTML=Object.keys(names).map(k=>`<div class="${k=='none'?'bad':''}"><h3>${names[k]}</h3><canvas id="c-${k}" role="img" aria-label="${names[k]} latents"></canvas><dl><dt>Prediction loss</dt><dd id="l-${k}"></dd><dt>Spread</dt><dd id="s-${k}"></dd><dt>Readable</dt><dd id="r-${k}"></dd></dl></div>`).join('');
+const mix=(a,b,t)=>{const p=s=>s.match(/[\d.]+/g).map(Number),x=p(a),y=p(b);return`rgb(${[0,1,2].map(i=>x[i]+(y[i]-x[i])*t|0)})`};
+function clouds(){const i=+$('tr').value,a=css('teal'),b=css('claret');$('trv').textContent=D.collapse.steps[i];for(const k in names){const m=D.collapse[k],[x,w]=fit($('c-'+k));if(!w)continue;m.xy[i].forEach((q,j)=>{x.fillStyle=mix(a,b,D.collapse.px[j]);x.beginPath();x.arc(w/2+q[0]*w/8.6,w/2+q[1]*w/8.6,2.6,0,7);x.fill()});$('l-'+k).textContent=m.loss[i]<.001?m.loss[i].toFixed(5):m.loss[i].toFixed(4);$('s-'+k).textContent=m.std[i].toFixed(3);$('r-'+k).textContent=Math.max(0,m.read[i]).toFixed(2)}}
+$('tr').oninput=clouds;
+/* ---------- what it keeps ---------- */
+const on={autoencoder:'Rebuild this frame',next_pixels:'Draw the next frame',ema:'JEPA, slow teacher',sigreg:'JEPA, SIGReg'};
+function keep(k){$('k0').setAttribute('aria-pressed',k=='flicker');$('k1').setAttribute('aria-pressed',k!='flicker');$('keep').innerHTML=Object.keys(on).map(o=>`<div class="row"><b>${on[o]}</b>${[['Agent','',0],['Distractor','d',1]].map(([n,c,i])=>`<div class="m ${c}"><span>${n}</span><i style="width:${100*D.keeps[k][o][i]}%"></i><span>${D.keeps[k][o][i].toFixed(2)}</span></div>`).join('')}</div>`).join('');$('kn').textContent=D.keepnote[k]}
+$('k0').onclick=()=>keep('flicker');$('k1').onclick=()=>keep('frozen');keep('flicker');
+/* ---------- text tables ---------- */
+$('cmp').innerHTML=[['Predicts','The next token','The next state, as a vector'],['Right answer','Fixed by the data','Written by the network itself'],['Can it cheat?','No','Yes, by collapsing'],['You ask it by','Writing a prompt','Showing a goal picture, or adding a small head'],['It fails by','Confident false statements','Imagination drifting away from reality'],['Typical open size','1 billion to 1 trillion','5 million to 2 billion'],['Ready for work?','Yes','Perception yes, robots in the lab, language not yet']].map(r=>`<tr><td>${r[0]}</td><td data-l="LLM">${r[1]}</td><td data-l="JEPA">${r[2]}</td></tr>`).join('');
+$('solved').innerHTML=[['Collapse to a point','Largely handled','Several guards work. One reports 0 of 10 runs collapsing.',1],['Knowing the latent is right','Partly','Proven for Gaussian worlds. Counterexamples exist elsewhere.'],['Scaling predictably','Partly','First scaling laws appeared in late 2026.'],['Long-horizon planning','Partly','Hierarchy lifts a maze task from 18% to 73%, in simulation.'],['Uncertain futures','Open','Most models imagine one future only.'],['Language and reasoning','Open','Mixed results. Theory explains why text is hard.'],['A general agent you can buy','Open','None exists.']].map(r=>`<div class="st ${r[3]?'ok':''}"><b>${r[0]}</b><b>${r[1]}</b><span>${r[2]}</span></div>`).join('');
+const all=()=>{paint();clouds()},ro=new ResizeObserver(all);ro.observe($('world'));ro.observe($('clouds'));
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',all);
+tick();clouds();
+}
+</script></body></html>
