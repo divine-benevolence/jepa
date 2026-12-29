@@ -1,0 +1,37 @@
+- part: Start here
+  line: 0
+  pages:
+    - { title: "Home", url: / }
+    - { title: "The Big Picture", url: /big_picture }
+- part: Beginner
+  line: 1
+  pages:
+    - { n: 1, title: "What JEPA is", url: /01_what_is_jepa, tease: "Predict what it means, not what it looks like." }
+    - { n: 2, title: "What a real JEPA sees", url: /02_what_a_jepa_sees, tease: "A fox, a mouse, and a map in false colours." }
+    - { n: 3, title: "JEPA versus LLMs", url: /03_jepa_vs_llm, tease: "Seven habits that will mislead you here." }
+- part: Intermediate
+  line: 2
+  pages:
+    - { n: 4, title: "Architecture", url: /04_architecture, tease: "One clip, 2,048 tokens, forty layers, no loop." }
+    - { n: 5, title: "Training", url: /05_training, tease: "The model marks its own exam. Stop it from cheating." }
+    - { n: 6, title: "Every type of JEPA", url: /06_types, tease: "Eight members of one family, five questions each." }
+    - { n: 7, title: "Evaluation", url: /07_evaluation, tease: "How to examine something that cannot answer." }
+- part: Advanced
+  line: 3
+  pages:
+    - { n: 8, title: "Planning", url: /08_planning, tease: "Imagine, choose, take one step, look again." }
+    - { n: 9, title: "Theory", url: /09_theory, tease: "Energy, shadows, and what may be forgotten." }
+    - { n: 10, title: "Drawbacks", url: /10_drawbacks, tease: "Thirteen limits, before they surprise you." }
+- part: In practice
+  line: 4
+  pages:
+    - { n: 11, title: "Devices", url: /11_devices, tease: "From 24 megabytes to a cluster." }
+    - { n: 12, title: "State of the art", url: /12_state_of_the_art, tease: "Who, what, and why LeCun believes in it." }
+    - { n: 13, title: "The “solved JEPA” claim", url: /13_solved, tease: "One sentence, seven possible meanings." }
+    - { n: 14, title: "The missing pieces", url: /14_missing_pieces, tease: "What to ask first, and a plan for four weeks." }
+- part: Reference
+  line: 5
+  pages:
+    - { title: "All labs", url: /labs }
+    - { title: "Glossary", url: /glossary }
+    - { title: "Sources & Further Reading", url: /sources }

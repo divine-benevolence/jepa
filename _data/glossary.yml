@@ -1,0 +1,33 @@
+- {"t": "Action-conditioned", "d": "The predictor is told which action will be taken", "u": "/06_types"}
+- {"t": "AdaLN", "d": "Adaptive LayerNorm. A side input, such as an action, sets each norm's scale and shift", "u": "/04_architecture"}
+- {"t": "Attentive probe", "d": "A small attention layer trained on frozen features to test what they contain", "u": "/07_evaluation", "a": ["attentive probes"]}
+- {"t": "Cross-Entropy Method", "d": "Cross-Entropy Method. Sample plans, keep the best, resample near them", "u": "/08_planning", "a": ["CEM"]}
+- {"t": "Collapse", "d": "The encoder gives the same latent for everything. Dimensional collapse: it uses only a few directions", "u": "/05_training", "a": ["collapsed", "collapses"]}
+- {"t": "Context and target", "d": "The visible part / the part to be predicted", "u": "/06_types"}
+- {"t": "EMA", "d": "Exponential moving average. The target encoder's weights trail slowly behind the encoder's", "u": "/05_training"}
+- {"t": "Effective rank", "d": "How many directions of the latent space are really in use", "u": "/07_evaluation"}
+- {"t": "Energy", "d": "A number for how badly two things fit. In JEPA, the prediction distance", "u": "/09_theory", "a": ["energies"]}
+- {"t": "Frozen evaluation", "d": "The pretrained network is not updated. Only a small head is trained", "u": "/07_evaluation"}
+- {"t": "Identifiability", "d": "A proof that the learned latent matches the world's true hidden variables, up to a simple transform", "u": "/09_theory"}
+- {"t": "Inverse dynamics", "d": "Guess which action led from one state to the next", "u": "/06_types"}
+- {"t": "Isotropic Gaussian", "d": "A round, bell-shaped cloud, equally wide in every direction", "u": "/09_theory", "a": ["round Gaussian"]}
+- {"t": "Latent", "d": "The network's internal list of numbers for an input", "u": "/01_what_is_jepa", "a": ["latents", "embedding", "embeddings"]}
+- {"t": "Linear probe", "d": "A straight-line readout trained on frozen features", "u": "/07_evaluation", "a": ["linear probes"]}
+- {"t": "Model Predictive Control", "d": "Model Predictive Control. Plan, do the first step, look again, replan", "u": "/08_planning", "a": ["MPC"]}
+- {"t": "Predictor", "d": "The part that maps a context latent and a condition to a target latent", "u": "/04_architecture"}
+- {"t": "Rollout", "d": "Feeding the predictor its own output to imagine several steps", "u": "/08_planning", "a": ["rollouts"]}
+- {"t": "SIGReg", "d": "Sketched Isotropic Gaussian Regularisation. Makes a batch of latents look like a round Gaussian", "u": "/09_theory"}
+- {"t": "Self-supervised learning", "d": "Self-supervised learning. The training signal comes from the data itself", "u": "/05_training", "a": ["SSL"]}
+- {"t": "Stop-gradient", "d": "Treat a value as a constant so that learning does not flow through it", "u": "/05_training"}
+- {"t": "Tubelet", "d": "A video token: a small tile over a few frames, e.g. 2 × 16 × 16", "u": "/04_architecture", "a": ["tubelets"]}
+- {"t": "VICReg", "d": "Variance-Invariance-Covariance Regularisation, an earlier collapse guard", "u": "/05_training"}
+- {"t": "ViT", "d": "Vision Transformer. The letters give the size: Ti about 5 M, S 22 M, B 86 M, L 300 M, H 630 M, g 1 B and G 2 B parameters. /16 is the patch size.", "u": "/04_architecture"}
+- {"t": "VLA", "d": "Vision-Language-Action model. An LLM-style network that outputs robot actions", "u": "/14_missing_pieces"}
+- {"t": "Violation of expectation", "d": "Violation of expectation. Show something impossible and measure the model's surprise", "u": "/07_evaluation", "a": ["VoE"]}
+- {"t": "World model", "d": "A model that predicts what happens next, given an action", "u": "/01_what_is_jepa", "a": ["world models"]}
+- {"t": "Encoder", "d": "The network that turns an input into a latent.", "u": "/01_what_is_jepa", "a": ["encoders"]}
+- {"t": "Guard", "d": "In this guide: whatever keeps a JEPA from collapsing.", "u": "/05_training", "a": ["collapse guard"]}
+- {"t": "Teacher", "d": "A slowly following copy of the encoder that provides the answers.", "u": "/05_training"}
+- {"t": "Epps–Pulley test", "d": "A test of whether numbers follow a bell curve, by way of sines and cosines.", "u": "/09_theory"}
+- {"t": "Horizon", "d": "How many steps a planner looks ahead.", "u": "/08_planning"}
+- {"t": "Seed", "d": "The starting number of all chance in a training run. Another seed gives another run.", "u": "/13_solved", "a": ["seeds"]}

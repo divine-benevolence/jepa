@@ -1,5 +1,7 @@
 # JEPA 101: from zero to expert
 
+**Read it on the site: [divine-benevolence.github.io/jepa](https://divine-benevolence.github.io/jepa/)**, with 18 live labs, search, and a model that plans in your browser.
+
 ![A fox pounces. Left: the video. Middle: what V-JEPA 2 stores. Right: where a tiny detector reading the model sees a fox](assets/plates/pounce.gif)
 
 *Real output. Left: the video. Middle: how Meta's V-JEPA 2 describes each part of it, shown as colours. Right: one linear layer reading that description. It studied only the standing fox, then followed the leap on its own.*
@@ -16,22 +18,22 @@ This repository takes you from "what is that?" to the open research questions. I
 
 | Level | Chapter | You will be able to |
 |---|---|---|
-| **Beginner** | [1. What JEPA is](docs/01-what-is-jepa.md) | Explain it to a colleague |
-| | [2. What a real JEPA sees](docs/02-what-a-jepa-sees.md) | Read a feature map without being fooled |
-| | [3. JEPA versus LLMs](docs/03-jepa-vs-llm.md) | Drop seven LLM habits that mislead you |
-| **Intermediate** | [4. Architecture](docs/04-architecture.md) | Follow a clip through the network, shape by shape |
-| | [5. Training](docs/05-training.md) | Recognise collapse and prevent it |
-| | [6. Every type of JEPA](docs/06-types-in-depth.md) | Tell eight types apart and choose one |
-| | [7. Evaluation](docs/07-evaluation.md) | Judge a published result |
-| **Advanced** | [8. Planning](docs/08-planning.md) | Turn a world model into decisions |
-| | [9. Theory](docs/09-theory.md) | Say why it works, and where it cannot |
-| | [10. Drawbacks](docs/10-drawbacks.md) | Name the limits before they surprise you |
-| **In practice** | [11. Devices](docs/11-devices.md) | Pick a model for your hardware |
-| | [12. Labs and state of the art](docs/12-state-and-labs.md) | Know who does what, and what LeCun argues |
-| | [13. The "solved JEPA" claim](docs/13-solved-jepa.md) | Separate the news from the noise |
-| | [14. The missing pieces](docs/14-missing-pieces.md) | Plan your first project |
+| **Beginner** | [1. What JEPA is](01_what_is_jepa.md) | Explain it to a colleague |
+| | [2. What a real JEPA sees](02_what_a_jepa_sees.md) | Read a feature map without being fooled |
+| | [3. JEPA versus LLMs](03_jepa_vs_llm.md) | Drop seven LLM habits that mislead you |
+| **Intermediate** | [4. Architecture](04_architecture.md) | Follow a clip through the network, shape by shape |
+| | [5. Training](05_training.md) | Recognise collapse and prevent it |
+| | [6. Every type of JEPA](06_types.md) | Tell eight types apart and choose one |
+| | [7. Evaluation](07_evaluation.md) | Judge a published result |
+| **Advanced** | [8. Planning](08_planning.md) | Turn a world model into decisions |
+| | [9. Theory](09_theory.md) | Say why it works, and where it cannot |
+| | [10. Drawbacks](10_drawbacks.md) | Name the limits before they surprise you |
+| **In practice** | [11. Devices](11_devices.md) | Pick a model for your hardware |
+| | [12. State of the art](12_state_of_the_art.md) | Know who does what, and what LeCun argues |
+| | [13. The "solved JEPA" claim](13_solved.md) | Separate the news from the noise |
+| | [14. The missing pieces](14_missing_pieces.md) | Plan your first project |
 
-Each chapter states its level and ends with questions to check yourself. Stuck on a word? See the [glossary](docs/glossary.md). Doubt a claim? See the [sources](docs/sources.md).
+Each chapter states its level and ends with questions to check yourself. Stuck on a word? See the [glossary](https://divine-benevolence.github.io/jepa/glossary.html). Doubt a claim? See the [sources](https://divine-benevolence.github.io/jepa/sources.html).
 
 ## The short answers
 
@@ -92,10 +94,12 @@ More experiments are in the [lab guide](lab/README.md).
 ## What is in here
 
 ```
-docs/       fourteen chapters, glossary, sources
+*.md        the chapters, published as a website with Jekyll
+_data/      navigation, glossary and sources
 lab/        small JEPAs you can train, a look inside a real one, raw results
-explorer/   interactive page with a live model
-assets/     figures, animations, and the scripts that make them
+explorer/   one page with a live model, works without the site
+assets/     figures, animations, labs, and the scripts that make them
+tools/      checks for the site
 ```
 
-*Written in December 2026. This field moves monthly, so chapters 12 and 13 will date first. Fox footage: Lubo Ondrasko, CC BY 3.0. All credits are in [sources](docs/sources.md#pictures-and-footage).*
+*Written in December 2026. This field moves monthly, so chapters 12 and 13 will date first. Fox footage: Lubo Ondrasko, CC BY 3.0. All credits are in [sources](https://divine-benevolence.github.io/jepa/sources.html).*

@@ -1,0 +1,33 @@
+title: "JEPA"
+description: "Models that predict what things mean instead of what they look like: I-JEPA, V-JEPA, LeWorldModel, H-JEPA and their family, from the first idea to open research questions. With a look inside the real V-JEPA 2, a small world model that plans in your browser, and every experiment to run yourself. December 2026."
+baseurl: "/jepa"
+url: "https://divine-benevolence.github.io"
+repo: "https://github.com/divine-benevolence/jepa"
+edition: "December 2026"
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+exclude:
+  - README.md
+  - tools/
+  - lab/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - CLAUDE.md
+  - explorer/build.py
+  - explorer/template.html
+  - explorer/keepnote.json
+  - "assets/*.py"
+  - assets/render_plates.js
+  - assets/fonts/
+  - assets/data/
+  - assets/plates.html

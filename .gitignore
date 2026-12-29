@@ -3,3 +3,11 @@ __pycache__/
 venv/
 assets/plates.html
 *.npz
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+Gemfile.lock
+vendor/
+.bundle/
+node_modules/

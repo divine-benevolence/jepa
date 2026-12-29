@@ -1,0 +1,12 @@
+short: JEPA
+brand: JEPA
+key: jp
+default_theme: day
+themes: [[day, Meadow], [sepia, Sepia], [night, Night], [signature, Fox at dusk], [blueprint, Blueprint], [phosphor, Phosphor], [amber, Amber], [neon, Neon]]
+fonts: "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+prose_a: Newsreader
+prose_b: Franklin
+ten_title: Told to a ten-year-old
+search_hint: "Search: collapse, SIGReg, V-JEPA, world model, energy…"
+glossary_url: /glossary
+colophon: "Set in Libre Franklin and Newsreader. The lab results were run for this guide on an ordinary processor. The fox was filmed by Lubo Ondrasko (CC BY 3.0) and described by V-JEPA 2."
