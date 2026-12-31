@@ -45,6 +45,8 @@ A token here is not a word. It is a 16 × 16 pixel tile lasting two frames.
 
 <div class="lab" data-lab="tokens"></div>
 
+<details class="walk" id="walk-vit" data-walk="vision/vit"><summary>ViT: an image becomes a sentence</summary></details>
+
 ## Operators inside a block
 
 The table lists the operators. The picture shows the real difference to an LLM, which is who may look at whom.
@@ -66,6 +68,8 @@ The table lists the operators. The picture shows the real difference to an LLM, 
 | **SIGReg** | Training only | Random projections, then sine and cosine statistics |
 
 **For deployment this is good news.** At inference you need only matrix multiply, softmax, LayerNorm, GELU and a rotary embedding. Every common runtime supports these. There is no growing KV-cache in the encoder and no sampling loop.
+
+<details class="walk" id="walk-attention" data-walk="lm/attention"><summary>Scaled dot-product attention with a causal mask</summary></details>
 
 ## Three concrete models
 

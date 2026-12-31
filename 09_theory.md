@@ -107,6 +107,8 @@ The authors checked the predicted boundary on more than 800 training runs.
 
 **Collapse can hide.** [SADL](https://huggingface.co/papers/2611.21596) found that with a BatchNorm projector after the encoder, the *projector output* can look healthy while the encoder underneath collapses. The BatchNorm removes the shared component, so the guard never sees it.
 
+<details class="walk" id="walk-vicreg" data-walk="sys/vicreg"><summary>Against collapse: variance and covariance</summary></details>
+
 ## 4. SIGReg, step by step
 
 **In words.** A cloud is a round Gaussian exactly when all its shadows are bell curves. So check random shadows.
@@ -134,6 +136,8 @@ $$
 <figure class="shot"><img src="assets/figures/sigreg_idea.svg" alt="SIGReg checks random shadows of the latent cloud" width="720" height="353" loading="lazy"><figcaption>SIGReg checks random shadows of the latent cloud.</figcaption></figure>
 
 <div class="lab" data-lab="shadows"></div>
+
+<details class="walk" id="walk-sigreg" data-walk="sys/sigreg"><summary>SIGReg: look at the cloud from many sides</summary></details>
 
 ## 5. The counter-current: should it be round?
 

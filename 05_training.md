@@ -39,6 +39,8 @@ loss.backward()
 
 That really is the whole of the LeJEPA / LeWorldModel idea.
 
+<details class="walk" id="walk-jepa" data-walk="sys/jepa"><summary>One training step of a JEPA: predict the meaning, not the pixels</summary></details>
+
 ## The cheat: collapse
 
 The network writes both the prediction and the answer. If the encoder outputs the *same* vector for every image, the prediction is always perfect. Loss: zero. Knowledge: zero.
@@ -46,6 +48,8 @@ The network writes both the prediction and the answer. If the encoder outputs th
 LLMs cannot do this, because the correct next token is fixed by the data.
 
 <figure class="shot"><img src="assets/plates/guards.webp" alt="Four families of protection against collapse" width="2400" height="1534" loading="lazy"><figcaption>Four families of protection against collapse.</figcaption></figure>
+
+<details class="walk" id="walk-vicreg" data-walk="sys/vicreg"><summary>Against collapse: variance and covariance</summary></details>
 
 ### SIGReg in one picture
 

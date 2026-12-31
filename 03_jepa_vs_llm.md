@@ -42,6 +42,8 @@ You already have a strong mental model of LLMs. This chapter translates it, then
 | Failure you will see | Confident false statements | Imagined futures drift from reality, or the planner exploits model errors |
 | Typical open model size | 1 B to 1 T parameters | 5 M to 2 B parameters |
 
+<details class="walk" id="walk-lmloss" data-walk="lm/lmloss"><summary>The language-model loss: how surprised was the model?</summary></details>
+
 ## Seven LLM instincts to unlearn
 
 **1. "Just prompt it."** There is no instruction interface. V-JEPA 2-AC is told what to do with a *picture of the finished task*.

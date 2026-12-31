@@ -75,6 +75,8 @@ execute(mean[0])                                       # one step, then look aga
 
 <div class="lab" data-lab="budget"></div>
 
+<details class="walk" id="walk-cem" data-walk="sys/cem"><summary>Planning in latent space: imagine, choose the best, imagine again</summary></details>
+
 ## Why looking far ahead is hard
 
 Two things grow with the horizon:
